@@ -16,6 +16,7 @@ export const ROUTES = {
   slidingWindow: '/sliding-window',
   segmentTree: '/segment-tree',
   trie: '/trie',
+  themePreview: '/theme-preview',
 } as const;
 
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];

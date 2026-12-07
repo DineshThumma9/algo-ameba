@@ -20,6 +20,7 @@ import TriePage from '@/components/trie/TriePage.tsx';
 import Homepage from '@/pages/Homepage.tsx';
 import LandingPage from '@/pages/LandingPage.tsx';
 import AboutPage from '@/pages/AboutPage.tsx';
+import ThemePreviewPage from '@/pages/ThemePreviewPage.tsx';
 import { ROUTES } from '@/constants/routes';
 import { PageTransition } from '@/components/PageTransition';
 
@@ -160,6 +161,14 @@ createRoot(document.getElementById('root')!).render(
           element={
             <PageTransition>
               <SlidingWindowPage />
+            </PageTransition>
+          }
+        />
+        <Route
+          path={ROUTES.themePreview}
+          element={
+            <PageTransition>
+              <ThemePreviewPage />
             </PageTransition>
           }
         />

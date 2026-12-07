@@ -90,7 +90,7 @@ body {
   --color-brand: var(--brand);
   --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-mono: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -1445,7 +1445,7 @@ body {
     gap: 5px;
     padding: 4px 10px;
     border-radius: 6px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: var(--font-sans);
     font-size: 11px;
     background: var(--panel-bg);
     border: 1px solid var(--card-border);
