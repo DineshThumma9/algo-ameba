@@ -71,7 +71,7 @@ const AlgoBookShell = ({ children, algoInfo, helper, currentStep }: AlgoBookShel
           </button>
         )}
 
-        <FloatingHelper boundsRef={vizRef} {...helper} />
+        {helper && <FloatingHelper boundsRef={vizRef} {...helper} />}
       </div>
 
       <AlgoSideBar

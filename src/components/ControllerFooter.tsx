@@ -43,7 +43,7 @@ const ControllerFooter = ({
     <div className="flex w-full items-center justify-between gap-4 px-4 py-3 sm:px-6">
       {/* Speed Controls */}
       <div className="flex items-center gap-2.5">
-        <span className="hidden font-mono text-[11px] text-muted-foreground sm:inline">
+        <span className="hidden text-[11px] font-medium text-muted-foreground sm:inline">
           Speed
         </span>
         <button
@@ -76,7 +76,7 @@ const ControllerFooter = ({
           <PlusIcon className="size-3.5" strokeWidth={1.5} />
         </button>
 
-        <span className="min-w-[3rem] text-right font-mono text-[11px] tabular-nums text-muted-foreground">
+        <span className="min-w-[3rem] text-right text-[11px] font-medium tabular-nums text-muted-foreground">
           {speed.toFixed(2)}x
         </span>
       </div>

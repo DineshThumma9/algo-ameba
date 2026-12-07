@@ -135,7 +135,7 @@ const FloatingHelper = ({
                 className="h-3.5 w-3.5 text-muted-foreground"
                 strokeWidth={1.5}
               />
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="text-[11px] font-medium text-muted-foreground">
                 Step log
               </span>
             </div>

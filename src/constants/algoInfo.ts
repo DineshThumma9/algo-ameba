@@ -23,6 +23,11 @@ import { monotonicIncStackImpl } from './algo/montonic-inc-stack';
 import { monotonicDecStackImpl } from './algo/monotonic-dec-stack';
 import { heapPushImpl } from './algo/heapppush';
 import { heapPopImpl } from './algo/heappop';
+import {
+  maximalSquareMemoImpl,
+  maximalSquareSpaceImpl,
+  maximalSquareTabImpl,
+} from './algo/maximalSquare';
 
 // ── Types ───────────────────────────────────────────────────────────────────
 
@@ -664,4 +669,459 @@ export const STACK_ALGO_INFO: Record<string, AlgoInfo> = {
   stack: STACK_INFO,
   'monotonic inc stack': MONOTONIC_INC_STACK_INFO,
   'monotonic dec stack': MONOTONIC_DEC_STACK_INFO,
+};
+
+/** Dynamic Programming: Climbing Stairs (memo | tabulation | space) */
+export const DP_CLIMB_STAIRS_INFO: Record<'memo' | 'tabulation' | 'space', AlgoInfo> = {
+  memo: {
+    name: 'Climbing Stairs — Memoization',
+    category: 'Linear (1D) DP',
+    complexity: { time: 'O(n)', space: 'O(n)' },
+    description:
+      'Top-down recursion with a cache dictionary. Each step explores +1 and +2 jumps, caching results so each subproblem is solved once.',
+    steps: [
+      'Start at step 0 with an empty cache.',
+      'If step is in cache, return cache[step] immediately (cache hit).',
+      'If step > n, return 0 (overshot); if step == n, return 1 (valid path).',
+      'Compute memo(step + 1) + memo(step + 2) and store in cache[step].',
+    ],
+    implementations: {
+      python: `def climb_stairs(n):
+    cache = {}
+    def memo(step):
+        if step in cache:
+            return cache[step]
+        if step > n:
+            return 0
+        if step == n:
+            return 1
+        cache[step] = memo(step + 1) + memo(step + 2)
+        return cache[step]
+    return memo(0)`,
+      javascript: `function climbStairs(n) {
+  const cache = new Map();
+  function memo(step) {
+    if (cache.has(step)) return cache.get(step);
+    if (step > n) return 0;
+    if (step === n) return 1;
+    const ans = memo(step + 1) + memo(step + 2);
+    cache.set(step, ans);
+    return ans;
+  }
+  return memo(0);
+}`,
+      java: `int climbStairs(int n) {
+  Map<Integer, Integer> cache = new HashMap<>();
+  return memo(0, n, cache);
+}
+int memo(int step, int n, Map<Integer, Integer> cache) {
+  if (cache.containsKey(step)) return cache.get(step);
+  if (step > n) return 0;
+  if (step == n) return 1;
+  int ans = memo(step + 1, n, cache) + memo(step + 2, n, cache);
+  cache.put(step, ans);
+  return ans;
+}`,
+      cpp: `int memo(int step, int n, unordered_map<int, int>& cache) {
+  if (cache.count(step)) return cache[step];
+  if (step > n) return 0;
+  if (step == n) return 1;
+  return cache[step] = memo(step + 1, n, cache) + memo(step + 2, n, cache);
+}`,
+      golang: `func climbStairs(n int) int {
+  cache := map[int]int{}
+  var memo func(int) int
+  memo = func(step int) int {
+    if v, ok := cache[step]; ok { return v }
+    if step > n { return 0 }
+    if step == n { return 1 }
+    cache[step] = memo(step+1) + memo(step+2)
+    return cache[step]
+  }
+  return memo(0)
+}`,
+    },
+    codeLines: {
+      python: {
+        init: [2],
+        call: [3],
+        'cache-hit': [4, 5],
+        'base-exceed': [6, 7],
+        'base-reach': [8, 9],
+        store: [10, 11],
+        done: [12],
+      },
+      javascript: {
+        init: [2],
+        call: [3],
+        'cache-hit': [4],
+        'base-exceed': [5],
+        'base-reach': [6],
+        store: [7, 8, 9],
+        done: [11],
+      },
+      java: {
+        init: [2],
+        call: [5],
+        'cache-hit': [6],
+        'base-exceed': [7],
+        'base-reach': [8],
+        store: [9, 10, 11],
+        done: [3],
+      },
+      cpp: {
+        call: [1],
+        'cache-hit': [2],
+        'base-exceed': [3],
+        'base-reach': [4],
+        store: [5],
+      },
+      golang: {
+        init: [2],
+        call: [4],
+        'cache-hit': [5],
+        'base-exceed': [6],
+        'base-reach': [7],
+        store: [8, 9],
+        done: [11],
+      },
+    },
+  },
+  tabulation: {
+    name: 'Climbing Stairs — Tabulation',
+    category: 'Linear (1D) DP',
+    complexity: { time: 'O(n)', space: 'O(n)' },
+    description:
+      'Bottom-up 1D table dp[0..n-1] where dp[i] stores the number of ways to reach stair i + 1 by summing dp[i-1] and dp[i-2].',
+    steps: [
+      'Initialize dp array of size n with all 0s.',
+      'Set base cases: dp[0] = 1 (1 stair) and dp[1] = 2 (2 stairs).',
+      'For i from 2 to n - 1, set dp[i] = dp[i-1] + dp[i-2].',
+      'Return dp[n - 1].',
+    ],
+    implementations: {
+      python: `def climb_stairs(n):
+    if n <= 1:
+        return 1
+    dp = [0] * n
+    dp[0] = 1
+    dp[1] = 2
+    for i in range(2, n):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[-1]`,
+      javascript: `function climbStairs(n) {
+  if (n <= 1) return 1;
+  const dp = new Array(n).fill(0);
+  dp[0] = 1;
+  dp[1] = 2;
+  for (let i = 2; i < n; i++) {
+    dp[i] = dp[i - 1] + dp[i - 2];
+  }
+  return dp[n - 1];
+}`,
+      java: `int climbStairs(int n) {
+  if (n <= 1) return 1;
+  int[] dp = new int[n];
+  dp[0] = 1;
+  dp[1] = 2;
+  for (int i = 2; i < n; i++) {
+    dp[i] = dp[i - 1] + dp[i - 2];
+  }
+  return dp[n - 1];
+}`,
+      cpp: `int climbStairs(int n) {
+  if (n <= 1) return 1;
+  vector<int> dp(n, 0);
+  dp[0] = 1;
+  dp[1] = 2;
+  for (int i = 2; i < n; i++) {
+    dp[i] = dp[i - 1] + dp[i - 2];
+  }
+  return dp[n - 1];
+}`,
+      golang: `func climbStairs(n int) int {
+  if n <= 1 { return 1 }
+  dp := make([]int, n)
+  dp[0], dp[1] = 1, 2
+  for i := 2; i < n; i++ {
+    dp[i] = dp[i-1] + dp[i-2]
+  }
+  return dp[n-1]
+}`,
+    },
+    codeLines: {
+      python: { init: [4], base: [5, 6], compute: [7, 8], done: [9] },
+      javascript: { init: [3], base: [4, 5], compute: [6, 7], done: [9] },
+      java: { init: [3], base: [4, 5], compute: [6, 7], done: [9] },
+      cpp: { init: [3], base: [4, 5], compute: [6, 7], done: [9] },
+      golang: { init: [3], base: [4], compute: [5, 6], done: [8] },
+    },
+  },
+  space: {
+    name: 'Climbing Stairs — Space Optimized',
+    category: 'Linear (1D) DP',
+    complexity: { time: 'O(n)', space: 'O(1)' },
+    description:
+      'Since dp[i] only depends on dp[i-1] and dp[i-2], replace the array with two sliding variables prev1 and prev2.',
+    steps: [
+      'Initialize prev2 = 1 (step 0) and prev1 = 1 (step 1).',
+      'Compute curr = prev1 + prev2.',
+      'Slide window forward: prev2 = prev1, prev1 = curr.',
+      'Return prev1.',
+    ],
+    implementations: {
+      python: `def climb_stairs(n):
+    if n <= 1:
+        return 1
+    prev2, prev1 = 1, 1
+    for i in range(2, n + 1):
+        curr = prev1 + prev2
+        prev2 = prev1
+        prev1 = curr
+    return prev1`,
+      javascript: `function climbStairs(n) {
+  if (n <= 1) return 1;
+  let prev2 = 1, prev1 = 1;
+  for (let i = 2; i <= n; i++) {
+    const curr = prev1 + prev2;
+    prev2 = prev1;
+    prev1 = curr;
+  }
+  return prev1;
+}`,
+      java: `int climbStairs(int n) {
+  if (n <= 1) return 1;
+  int prev2 = 1, prev1 = 1;
+  for (int i = 2; i <= n; i++) {
+    int curr = prev1 + prev2;
+    prev2 = prev1;
+    prev1 = curr;
+  }
+  return prev1;
+}`,
+      cpp: `int climbStairs(int n) {
+  if (n <= 1) return 1;
+  int prev2 = 1, prev1 = 1;
+  for (int i = 2; i <= n; i++) {
+    int curr = prev1 + prev2;
+    prev2 = prev1;
+    prev1 = curr;
+  }
+  return prev1;
+}`,
+      golang: `func climbStairs(n int) int {
+  if n <= 1 { return 1 }
+  prev2, prev1 := 1, 1
+  for i := 2; i <= n; i++ {
+    curr := prev1 + prev2
+    prev2, prev1 = prev1, curr
+  }
+  return prev1
+}`,
+    },
+    codeLines: {
+      python: { init: [4], compute: [5, 6], shift: [7, 8], done: [9] },
+      javascript: { init: [3], compute: [4, 5], shift: [6, 7], done: [9] },
+      java: { init: [3], compute: [4, 5], shift: [6, 7], done: [9] },
+      cpp: { init: [3], compute: [4, 5], shift: [6, 7], done: [9] },
+      golang: { init: [3], compute: [4, 5], shift: [6], done: [8] },
+    },
+  },
+};
+
+/** Dynamic Programming: Maximal Square (memo | tabulation | space) */
+export const DP_MAXIMAL_SQUARE_INFO: Record<
+  'memo' | 'tabulation' | 'space',
+  AlgoInfo
+> = {
+  memo: {
+    name: 'Maximal Square — Memoization',
+    category: 'Grid DP',
+    complexity: { time: 'O(m·n)', space: 'O(m·n)' },
+    description:
+      'Top-down recursion over the matrix. memo(r, c) returns the largest square whose top-left corner is (r, c). A zero cell stops the recursion immediately; otherwise the result is 1 + the minimum of the right, down, and diagonal sub-squares.',
+    steps: [
+      'Start at (0, 0) and recurse right, down, and diagonally.',
+      'Return 0 immediately when the position is outside the matrix or holds a 0.',
+      'Cache each resolved state so repeated calls become cache hits.',
+      'Track the largest side length, then square it for the area.',
+    ],
+    implementations: maximalSquareMemoImpl,
+    codeLines: {
+      python: {
+        init: [2, 3, 4],
+        call: [5],
+        'cache-hit': [6, 7],
+        'base-out': [8, 9],
+        'base-zero': [10, 11, 12],
+        store: [13, 14, 15],
+        done: [18, 19],
+      },
+      javascript: {
+        init: [2, 3, 4],
+        call: [5],
+        'cache-hit': [6, 7],
+        'base-out': [8],
+        'base-zero': [9],
+        store: [10, 11, 12],
+        done: [16, 17],
+      },
+      java: {
+        init: [2, 3, 4],
+        call: [10],
+        'cache-hit': [11, 12],
+        'base-out': [13],
+        'base-zero': [14],
+        store: [15, 16, 17],
+        done: [7, 8],
+      },
+      cpp: {
+        init: [9, 10, 11],
+        call: [1],
+        'cache-hit': [2, 3],
+        'base-out': [4],
+        'base-zero': [5],
+        store: [6, 7],
+        done: [12, 13, 14, 15],
+      },
+      golang: {
+        init: [2, 3, 14],
+        call: [5],
+        'cache-hit': [6, 7],
+        'base-out': [8],
+        'base-zero': [9],
+        store: [10, 11, 12],
+        done: [15, 16, 17, 18, 20],
+      },
+    },
+  },
+  tabulation: {
+    name: 'Maximal Square — Tabulation',
+    category: 'Grid DP',
+    complexity: { time: 'O(m·n)', space: 'O(m·n)' },
+    description:
+      'Fill a DP table row by row. dp[r][c] holds the side length of the largest all-1 square whose bottom-right corner is (r, c). A 1 cell extends its neighbours by one; a 0 cell resets the state to zero.',
+    steps: [
+      'Initialize dp with zeros for every matrix cell.',
+      'A 0 cell contributes 0 — no square can end there.',
+      'A 1 on the top or left border starts a square of side 1.',
+      'Otherwise dp[r][c] = 1 + min(up, left, diagonal).',
+      'Track the largest side and return its square as the area.',
+    ],
+    implementations: maximalSquareTabImpl,
+    codeLines: {
+      python: {
+        init: [2, 3, 4],
+        zero: [7, 8, 9],
+        base: [10, 11],
+        dependency: [13],
+        compute: [13, 14],
+        answer: [14],
+        done: [15],
+      },
+      javascript: {
+        init: [2, 3, 4],
+        zero: [7],
+        base: [8],
+        dependency: [9],
+        compute: [9, 10],
+        answer: [10],
+        done: [13],
+      },
+      java: {
+        init: [2, 3, 4],
+        zero: [7],
+        base: [8],
+        dependency: [9],
+        compute: [9, 10],
+        answer: [10],
+        done: [13],
+      },
+      cpp: {
+        init: [2, 3, 4],
+        zero: [7],
+        base: [8],
+        dependency: [9],
+        compute: [9, 10],
+        answer: [10],
+        done: [13],
+      },
+      golang: {
+        init: [2, 3, 4, 5],
+        zero: [8],
+        base: [9],
+        dependency: [10],
+        compute: [10, 11],
+        answer: [11],
+        done: [14],
+      },
+    },
+  },
+  space: {
+    name: 'Maximal Square — Space Optimized',
+    category: 'Grid DP',
+    complexity: { time: 'O(m·n)', space: 'O(n)' },
+    description:
+      'Reuse a single DP row while scanning downwards. up and left come from the rolling row, while a saved diagonal value supplies the previous row’s left neighbour. Each finished row becomes stale and can be discarded.',
+    steps: [
+      'Keep one dp row of width cols plus a diagonal scalar.',
+      'For each cell read up = dp[c], left = dp[c - 1], diagonal = saved value.',
+      'Write the new side length back into the same dp slot.',
+      'Save the old up value as the next cell’s diagonal.',
+      'Return the best side length squared.',
+    ],
+    implementations: maximalSquareSpaceImpl,
+    codeLines: {
+      python: {
+        init: [2, 3, 4, 5, 6],
+        zero: [9, 10],
+        base: [11, 12],
+        dependency: [8, 14],
+        compute: [14, 15],
+        answer: [15],
+        shift: [16],
+        done: [17],
+      },
+      javascript: {
+        init: [2, 3, 4],
+        zero: [9],
+        base: [10],
+        dependency: [8, 11],
+        compute: [11, 12],
+        answer: [12],
+        shift: [13],
+        done: [16],
+      },
+      java: {
+        init: [2, 3, 4],
+        zero: [9],
+        base: [10],
+        dependency: [8, 11],
+        compute: [11, 12],
+        answer: [12],
+        shift: [13],
+        done: [16],
+      },
+      cpp: {
+        init: [2, 3, 4],
+        zero: [9],
+        base: [10],
+        dependency: [8, 11],
+        compute: [11, 12],
+        answer: [12],
+        shift: [13],
+        done: [16],
+      },
+      golang: {
+        init: [2, 3, 4, 5, 6],
+        zero: [10],
+        base: [11],
+        dependency: [8, 9, 12],
+        compute: [12, 13],
+        answer: [13],
+        shift: [14],
+        done: [17],
+      },
+    },
+  },
 };

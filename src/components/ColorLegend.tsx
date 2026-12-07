@@ -29,7 +29,7 @@ const ColorLegend = ({ entries, className = '' }: ColorLegendProps) => {
             style={{ background: color }}
           />
           {/* Label */}
-          <span className="whitespace-nowrap font-mono text-[11px] text-muted-foreground">
+          <span className="whitespace-nowrap font-sans text-[11px] text-muted-foreground">
             {label}
           </span>
         </span>
@@ -201,4 +201,55 @@ export const LINKED_LIST_LEGEND: LegendEntry[] = [
     color: 'var(--viz-bar-sorted-bg)',
     label: 'Target / Found',
   },
+];
+
+/** Dynamic Programming: Tabulation */
+export const DP_TAB_LEGEND: LegendEntry[] = [
+  { color: 'var(--viz-bar-default-bg)', label: 'Array Cell' },
+  { color: 'var(--viz-bar-comparing-bg)', label: 'Prev 2 (i-1, i-2)' },
+  { color: 'var(--viz-bar-sorted-bg)', label: 'Current (i)' },
+];
+
+/** Dynamic Programming: Memoization */
+export const DP_MEMO_LEGEND: LegendEntry[] = [
+  { color: 'var(--viz-bar-checking-bg)', label: 'Active Call' },
+  { color: 'var(--viz-bar-placed-bg)', label: 'Base (1)' },
+  { color: 'var(--viz-bar-swapping-bg)', label: 'Overshoot (0)' },
+  { color: 'var(--viz-bar-splitting-bg)', label: 'Cache Hit' },
+  { color: 'var(--viz-bar-sorted-bg)', label: 'Resolved' },
+];
+
+/** Dynamic Programming: Space Optimized */
+export const DP_SPACE_LEGEND: LegendEntry[] = [
+  { color: 'var(--viz-search-discard-bg)', label: 'Discarded' },
+  { color: 'var(--viz-bar-comparing-bg)', label: 'prev2 / prev1' },
+  { color: 'var(--viz-bar-sorted-bg)', label: 'curr' },
+];
+
+/** Dynamic Programming: 2D Grid — tabulation */
+export const DP_GRID_LEGEND: LegendEntry[] = [
+  { color: 'var(--viz-bar-default-bg)', label: 'DP cell' },
+  { color: 'var(--viz-bar-comparing-bg)', label: 'Up / left / diagonal' },
+  { color: 'var(--viz-bar-checking-bg)', label: 'Active cell' },
+  { color: 'var(--viz-bar-sorted-bg)', label: 'Computed' },
+  { color: 'var(--viz-search-found-bg)', label: 'Best square' },
+  { color: 'var(--viz-search-discard-bg)', label: 'Zero / discarded' },
+];
+
+/** Dynamic Programming: 2D Grid — space optimized */
+export const DP_GRID_SPACE_LEGEND: LegendEntry[] = [
+  { color: 'var(--viz-search-discard-bg)', label: 'Dropped row' },
+  { color: 'var(--viz-bar-comparing-bg)', label: 'Live dependency' },
+  { color: 'var(--viz-bar-checking-bg)', label: 'Active slot' },
+  { color: 'var(--viz-bar-sorted-bg)', label: 'Computed' },
+  { color: 'var(--viz-search-found-bg)', label: 'Best square' },
+];
+
+/** Dynamic Programming: 2D Grid — memoization */
+export const DP_GRID_MEMO_LEGEND: LegendEntry[] = [
+  { color: 'var(--viz-bar-checking-bg)', label: 'Active call' },
+  { color: 'var(--viz-bar-splitting-bg)', label: 'Cache hit' },
+  { color: 'var(--viz-bar-placed-bg)', label: 'Base (0)' },
+  { color: 'var(--viz-bar-sorted-bg)', label: 'Cached result' },
+  { color: 'var(--viz-search-found-bg)', label: 'Best square' },
 ];
